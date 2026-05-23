@@ -34,13 +34,17 @@ def generate_semantic_insights() -> SemanticServiceDetails:
     try:
         response = client.models.generate_content(
             model="gemini-3.5-flash",
-            contents="Generate a highly realistic vehicle mechanical failure scenario for a Toyota service center.",
+            contents=(
+                "Generate a highly realistic vehicle maintenance and repair manifest dataset for a Toyota dealership. "
+                "Provide a list of 1 to 3 approved operations (like oil changes, spark plug replacements, or water pump fixes) "
+                "AND a list of 1 to 2 declined/rejected operations (like recommended tire replacements or fluid flushes that the customer turned down)."
+            ),
             config={
                 "response_mime_type": "application/json",
                 "response_schema": SemanticServiceDetails,
                 "temperature": 0.85
             }
-        )
+        )        
         return SemanticServiceDetails.model_validate_json(response.text)
     except Exception:
         return SemanticServiceDetails(
