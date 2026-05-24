@@ -78,3 +78,11 @@ GET /api/v1/generate?dms=reynolds
 
 Generate Unified Dealertrack REST Record:
 GET /api/v1/generate?dms=dealertrack
+```
+
+Deployed on render.com
+
+testing:
+```
+https://genai-automotive-dms-simulator.onrender.com/api/v1/generate?dms=cdk&dealerId=143
+```
