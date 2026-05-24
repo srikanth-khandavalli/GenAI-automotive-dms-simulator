@@ -60,9 +60,9 @@ async def generate_unified_dms_extract(
     dealerId: str = Query(..., description="The franchise dealership identifier code (e.g., DLR-10021)")
 ):
     # 1. Enforce Daily Star-Schema Volumetrics
-    customer_count = random.randint(25, 60)
-    sales_count = random.randint(5, 10)
-    service_count = random.randint(20, 50)
+    customer_count = random.randint(7, 15)
+    sales_count = random.randint(2, 5)
+    service_count = random.randint(5, 10)
 
     # 2. Seed a Unified Pool of Customer IDs for the Day
     day_customer_ids = [f"CUST-{fake.random_number(digits=6, fix_len=True)}" for _ in range(customer_count)]
