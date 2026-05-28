@@ -51,3 +51,10 @@ class SemanticServiceDetails(BaseModel):
     # Gemini will now natively output arrays of operations matching these blueprints
     approved_operations: List[ApprovedOpLine] = Field(description="List of one or more repairs approved and completed.")
     rejected_operations: List[RejectedOpLine] = Field(description="List of fluid flushes, tires, or belt replacements recommended but declined by the customer.")
+
+# Add this at the bottom of schemas.py
+class BulkServiceManifests(BaseModel):
+    """Container schema to enforce a type-safe array collection from Gemini 3.5 Flash."""
+    manifests: List[SemanticServiceDetails] = Field(
+        description="A complete list containing exactly the requested number of vehicle repair manifests."
+    )

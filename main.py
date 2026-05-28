@@ -155,13 +155,13 @@ async def generate_unified_dms_extract(
 
         for i in range(service_count):
             semantic_data = bulk_service_insights[i] if i < len(bulk_service_insights) else bulk_service_insights[0]
-            # Flatten array elements safely to comply with legacy layout shapes
-            flat_semantic = semantic_data.approved_operations[0] if semantic_data.approved_operations else None
-            record = generate_reynolds_payload(flat_semantic)
+            
+            # Secure a fallback if Gemini returns an empty operations array
+            flat_op = semantic_data.approved_operations[0] if semantic_data.approved_operations else None
+            
+            # Pass the isolated operation layer if the vendor script expects flat attributes
+            record = generate_reynolds_payload(flat_op) 
             record["STORE_NUMBER"] = dealerId
-            record["CUST_NO_REF"] = random.choice(day_customer_ids)
-            record["DEAL_NUMBER_ID"] = None  # Isolate Service properties
-            service_table.append(record)
 
     elif dms == "dealertrack":
         # Explode Dealertrack nested REST elements safely
